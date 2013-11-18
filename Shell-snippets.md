@@ -30,7 +30,7 @@ do
             cat <<EOF
 This is help!
 EOF
-             exit
+            exit
         --) shift; break;;
     esac
 done
