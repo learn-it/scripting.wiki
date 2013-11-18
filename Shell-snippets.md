@@ -16,9 +16,8 @@ Use in combination with `shopt -s extglob`.
 ```
 tmp=":${PATH}:"
 tmp=${tmp/:${dir}:/:}
-tmp=${tmp%:}
-tmp=${tmp#:}
-PATH=$tmp
+tmp=${tmp%:};
+PATH=${tmp#:}
 ```
 
 ### Hints
