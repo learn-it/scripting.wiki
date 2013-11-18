@@ -1,4 +1,40 @@
 ### Snippets
+##### Get command-line options with `getopt`:
+```bash
+optstring_long="foo,bar:,verbose,help"
+optstring_short="fbvh"
+
+opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@")
+[ $? != 0 ] && exit 1
+eval set -- "$opts"
+
+unset foo
+unset bar
+unset verbose_on
+unset verbose_off
+
+while true
+do
+    case "$1" in
+        -f|--foo)
+            foo=true
+            shift;;
+        -b|--bar)
+            bar=true
+            shift 2;;
+        -v|--verbose)
+            verbose_on="set -x"
+            verbose_off="set +x"
+            shift;;
+        -h|--help)
+            cat <<EOF
+This is help!
+EOF
+             exit
+        --) shift; break;;
+    esac
+done
+```
 ##### Convert `$optstring_short` into `case` condition (useful for writing wrappers):
 ```basic
 $ sed -r -e 's/(.)/-\1|/g;s/^(.*)\|$/+(\1)/' <<< abcde
