@@ -58,3 +58,4 @@ PATH=${tmp#:}
 
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
+* `<<<` for expressions works like `<<` for files
