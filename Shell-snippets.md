@@ -6,13 +6,13 @@ $ sed -r -e 's/(.)/-\1|/g;s/^(.*)\|$/+(\1)/' <<< abcde
 ```
 Use in combination with `shopt -s extglob`.
 
-##### Check that PATH contains specific `${dir}`:
+##### Check that PATH contains specific directory `$dir`:
 ```basic
 [[ ":$PATH:" == *":${dir}:"* ]] &&
     echo 'Yes!'
 ```
 
-##### Remove `${dir}` from PATH:
+##### Remove directory `$dir` from PATH:
 ```
 tmp=":${PATH}:"
 tmp=${tmp/:${dir}:/:}
