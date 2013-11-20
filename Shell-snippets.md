@@ -56,6 +56,21 @@ tmp=${tmp%:};
 PATH=${tmp#:}
 ```
 
+##### Push back into indexed array:
+```
+push_back()
+{
+    arr=$1; shift
+    for val in "$@"
+    do
+        eval $arr[\${#$arr[@]}]=\$val
+    done
+}
+
+# Usage:
+# push_back array_name value1 [value2] ...
+```
+
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
