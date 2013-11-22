@@ -1,4 +1,5 @@
 ### Snippets
+_Code is mostly BASH-style, compatibility with plain Bourne Shell is not guaranteed!_
 ##### Turn off word splitting in variables:
 ```
 IFS=""
