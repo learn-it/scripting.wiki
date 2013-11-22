@@ -96,5 +96,5 @@ $ unset IFS
 $ f() { echo $1; }; x="a b c"; f $x
 a
 ```
-You shouldn't worry about pitfalls unless you `export` IFS to sub-processes. As much as I can find, word splitting is used only in `*` expansion and for `read` (which will be performed in sub-process if you pipe something to it). Be aware that IFS used in different situations, f.ex.:
-  - '*' expansion
+You shouldn't worry about pitfalls unless you `export` IFS to sub-processes. Don't `export` it, remember about sub-processes and you will be OK!
+In scripts _word splitting_ is used only for _* expansion_ and for `read` (which will be performed in sub-process if you pipe something to it).
