@@ -102,3 +102,7 @@ Don't believe that `read` works?
 $ what=no && echo yes| (read what && echo $what)
 yes
 ```
+
+### Links
+* [The Ultimate Bash Array Tutorial with 15 Examples](http://www.thegeekstuff.com/2010/06/bash-array-tutorial/)
+* [Advanced Bash-Scripting Guide](http://tldp.org/LDP/abs/html/index.html)
