@@ -1,4 +1,22 @@
 ### Snippets
+##### Turn off word splitting in variables (Bash)
+```
+IFS=""
+shopt -s expand_aliases
+alias read='IFS=" " read'
+```
+_Useful for avoiding every-time protection of variables with double quotes (i.e vars as single arguments):_
+```
+$ IFS=""
+$ f() { echo $1; }; x="a b c"; f $x
+a b c
+```
+_To return to default behavior unset `IFS`:_
+```
+$ unset IFS
+$ f() { echo $1; }; x="a b c"; f $x
+a
+```
 ##### Get command-line options with `getopt`:
 ```bash
 optstring_long="foo,bar:,verbose,help"
@@ -84,17 +102,3 @@ Don't believe that `read` works?
 $ what=no && echo yes| (read what && echo $what)
 yes
 ```
-* To avoid every-time protection of variables with double quotes (when you need vars as single arguments), turn off **word splitting** by setting `IFS` to empty string:
-```
-$ IFS=""
-$ f() { echo $1; }; x="a b c"; f $x
-a b c
-```
-To return to default behavior unset `IFS`:
-```
-$ unset IFS
-$ f() { echo $1; }; x="a b c"; f $x
-a
-```
-You shouldn't worry about pitfalls unless you `export` IFS to sub-processes. Don't `export` it, remember about sub-processes and you will be OK!
-In scripts _word splitting_ is used only for _* expansion_ and for `read` (which will be performed in sub-process if you pipe something to it).
