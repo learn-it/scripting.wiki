@@ -74,3 +74,27 @@ push_back()
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
+* Always remember that when you create pipeline, you create sub-process:
+```
+$ what=no && echo yes| read what && echo $what
+no
+```
+Don't believe that `read` works?
+```
+$ what=no && echo yes| (read what && echo $what)
+yes
+```
+* To avoid every-time protection of variables with double quotes (when you need vars as single arguments), turn off **word splitting** by setting `IFS` to empty string:
+```
+$ IFS=""
+$ f() { echo $1; }; x="a b c"; f $x
+a b c
+```
+To return to default behavior unset `IFS`:
+```
+$ unset IFS
+$ f() { echo $1; }; x="a b c"; f $x
+a
+```
+You shouldn't worry about pitfalls unless you `export` IFS to sub-processes. As much as I can find, word splitting is used only in `*` expansion and for `read` (which will be performed in sub-process if you pipe something to it). Be aware that IFS used in different situations, f.ex.:
+  - '*' expansion
