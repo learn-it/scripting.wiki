@@ -104,7 +104,7 @@ Don't believe that `read` works?
 $ what=no && echo yes| (read what && echo $what)
 yes
 ```
-* [ _expr1_ -a _expr2_ ] is faster equivalent of [ _expr1_ ] && [ _expr2_ ]
+* [ _expr1_ -a _expr2_ ] is faster equivalent of [ _expr1_ ] && [ _expr2_ ] (~15% CPU)
 
 ### Links
 * [The Ultimate Bash Array Tutorial with 15 Examples](http://www.thegeekstuff.com/2010/06/bash-array-tutorial/)
