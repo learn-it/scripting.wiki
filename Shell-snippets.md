@@ -92,7 +92,7 @@ push_back()
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
-* `declare -A` makes _associative_ arrays
+* `declare -A` makes _associative_ arrays (no another way)
 * Always remember that when you create pipeline, you create sub-process:
 ```
 $ what=no && echo yes| read what && echo $what
