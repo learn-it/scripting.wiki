@@ -1,5 +1,5 @@
 ### Snippets
-##### Turn off word splitting in variables (Bash):
+##### Turn off word splitting in variables:
 ```
 IFS=""
 shopt -s expand_aliases
