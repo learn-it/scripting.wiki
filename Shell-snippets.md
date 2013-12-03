@@ -1,5 +1,11 @@
 ### Snippets
 _Code is mostly BASH-style, compatibility with plain Bourne Shell is not guaranteed!_
+
+##### Detect if Bash script is sourced:
+```
+[[ $_ != $0 ]] && echo "Script is being sourced" || echo "Script is a subshell"
+```
+
 ##### Turn off word splitting in variables:
 ```
 IFS=""
