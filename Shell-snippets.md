@@ -105,7 +105,24 @@ $ what=no && echo yes| (read what && echo $what)
 yes
 ```
 * [ _expr1_ -a _expr2_ ] is faster (~15% CPU) equivalent of [ _expr1_ ] && [ _expr2_ ]
-
+* Don't forget about trailing `/` in path intersection checks:
+```
+dir_a=/abc/def
+dir_b=/abc
+[[ $dir_a/ == $dir_b/* ]] &&
+   echo yes
+[[ $dir_a == $dir_b/* ]] ||
+   echo no
+[[ $dir_a// == $dir_b/* ]] &&
+   echo yes
+```
+Result:
+```
+yes
+no
+yes
+```
+Note, that count of `/` does not matter. So, you should not worry if `/` termination in variable.
 ### Links
 * [The Ultimate Bash Array Tutorial with 15 Examples](http://www.thegeekstuff.com/2010/06/bash-array-tutorial/)
 * [Advanced Bash-Scripting Guide](http://tldp.org/LDP/abs/html/index.html)
