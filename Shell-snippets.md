@@ -96,6 +96,29 @@ push_back()
 # push_back array_name value1 [value2] ...
 ```
 
+##### Die from subshell:
+```
+die()
+{
+    [ -n "$1" ] && echo "$1" >&2;
+    exit 1
+}
+```
+
+##### Die from subshell or from sourced script:
+```
+die()
+{
+    [ -n "$1" ] && echo "$1" >&2;
+    if [[ $_ != $0 ]]
+    then
+        while true; do kill -SIGINT -$$; sleep 700d; done
+    else
+        exit 1
+    fi
+}
+```
+
 ##### Test DEBUG trap:
 ```
 #!/bin/bash
