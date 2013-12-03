@@ -123,6 +123,7 @@ no
 yes
 ```
 Note, that count of `/` does not matter. So, you should not worry if `/` termination in variable.
+* `command_not_found_handle()` sub will catch command not found errors in Bash 4.
 ### Links
 * [The Ultimate Bash Array Tutorial with 15 Examples](http://www.thegeekstuff.com/2010/06/bash-array-tutorial/)
 * [Advanced Bash-Scripting Guide](http://tldp.org/LDP/abs/html/index.html)
