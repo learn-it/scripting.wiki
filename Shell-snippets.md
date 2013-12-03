@@ -10,6 +10,7 @@ _Code is mostly BASH-style, compatibility with plain Bourne Shell is not guarant
 ```
 if [[ $_ != $0 ]]
 then
+    echo "Executing instead of source!" >&2
     "${BASH_SOURCE[0]}" "$@"
     return
 fi
