@@ -6,6 +6,38 @@ _Code is mostly BASH-style, compatibility with plain Bourne Shell is not guarant
 [[ $_ != $0 ]] && echo "Script is being sourced" || echo "Script is a subshell"
 ```
 
+##### Replace sourced script with subshell:
+```
+if [[ $_ != $0 ]]
+then
+    "${BASH_SOURCE[0]}" "$@"
+    return
+fi
+```
+
+##### Die from subshell:
+```
+die()
+{
+    [ -n "$1" ] && echo "$1" >&2;
+    exit 1
+}
+```
+
+##### Die from subshell or from sourced script:
+```
+die()
+{
+    [ -n "$1" ] && echo "$1" >&2;
+    if [[ $_ != $0 ]]
+    then
+        while true; do kill -SIGINT -$$; sleep 700d; done
+    else
+        exit 1
+    fi
+}
+```
+
 ##### Turn off word splitting in variables:
 ```
 IFS=""
@@ -94,29 +126,6 @@ push_back()
 
 # Usage:
 # push_back array_name value1 [value2] ...
-```
-
-##### Die from subshell:
-```
-die()
-{
-    [ -n "$1" ] && echo "$1" >&2;
-    exit 1
-}
-```
-
-##### Die from subshell or from sourced script:
-```
-die()
-{
-    [ -n "$1" ] && echo "$1" >&2;
-    if [[ $_ != $0 ]]
-    then
-        while true; do kill -SIGINT -$$; sleep 700d; done
-    else
-        exit 1
-    fi
-}
 ```
 
 ##### Test DEBUG trap:
