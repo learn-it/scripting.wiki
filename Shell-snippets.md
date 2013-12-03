@@ -90,6 +90,34 @@ push_back()
 # push_back array_name value1 [value2] ...
 ```
 
+##### Test DEBUG trap:
+```
+#!/bin/bash
+
+run()
+{
+    echo executing: $BASH_COMMAND
+}
+
+trap run DEBUG
+
+a=1
+
+while true
+do
+    echo h
+    exit
+done
+```
+Result:
+```
+executing: a=1
+executing: true
+executing: echo h
+h
+executing: exit
+```
+
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
