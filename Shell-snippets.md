@@ -129,6 +129,21 @@ push_back()
 # push_back array_name value1 [value2] ...
 ```
 
+
+##### Show backtrace:
+```
+backtrace ()
+{
+   echo "Backtrace is:"
+   i=0
+   while caller $i
+   do
+      i=$((i+1))
+   done
+}
+```
+
+
 ##### Test DEBUG trap:
 ```
 #!/bin/bash
