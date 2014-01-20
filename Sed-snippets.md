@@ -14,3 +14,11 @@
     # ... your loops ...
 ```
 
+##### Delete multiple empty lines
+```sed
+    N
+    $ { p; q }
+    /^\s*\n\s*}/ D
+    /^\s*\n\s*$/ D
+    P; D
+```
