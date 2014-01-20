@@ -14,7 +14,7 @@
     # ... your loops ...
 ```
 
-##### Delete multiple empty lines
+##### Delete multiple empty lines and empty lines before '}' (C/C++)
 ```sed
     N
     $ { p; q }
