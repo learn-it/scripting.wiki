@@ -6,7 +6,7 @@
 
     # ... your conditions ...
 
-    P: D
+    P; D
 
     :end_cycle
         n; h; H; g; N; D
