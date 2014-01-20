@@ -1,5 +1,5 @@
 ##### 3-line cycle
-```
+```sed
     1 N
     $ { p; q }
     N
