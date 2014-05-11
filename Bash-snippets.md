@@ -145,6 +145,22 @@ check_empty()
 }
 ```
 
+##### Ask yes/no question (reads single char without Enter):
+```
+ask_yes_no()
+{
+    local REPLY
+    while true; do
+        read -n1 ${1:+-p $@}
+        echo
+        case $REPLY in
+            [Yy]) return 0;;
+            [Nn] ) return 1;;
+        esac
+    done
+}
+```
+
 ##### Show backtrace:
 ```
 backtrace ()
