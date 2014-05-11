@@ -129,6 +129,21 @@ push_back()
 # push_back array_name value1 [value2] ...
 ```
 
+##### Check if directory is empty
+```
+check_empty()
+{
+    shopt -s nullglob # to not croak on empty expansion
+    shopt -s dotglob # to include hidden files
+    local -a files=(${1:-.}/*)
+    if [ "$files" ]
+    then
+        return 1
+    else
+        return 0
+    fi
+}
+```
 
 ##### Show backtrace:
 ```
