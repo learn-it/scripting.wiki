@@ -136,6 +136,7 @@ check_empty()
     shopt -s nullglob # to not croak on empty expansion
     shopt -s dotglob # to include hidden files
     local -a files=(${1:-.}/*)
+    shopt -u nullglob dotglob
     if [ "$files" ]
     then
         return 1
