@@ -162,6 +162,11 @@ ask_yes_no()
 }
 ```
 
+##### Canonicalize script location:
+```
+script=$(readlink -ne "$0")
+```
+
 ##### Show backtrace:
 ```
 backtrace ()
