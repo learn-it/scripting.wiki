@@ -1,0 +1,14 @@
+##### Track memory usage
+```
+ps axv --sort -rss
+```
+
+##### Select process by command name
+```
+ps -C <command_name>
+```
+
+##### Check PGID of processes
+```
+ps axfj
+```
