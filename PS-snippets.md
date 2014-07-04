@@ -17,3 +17,7 @@ ps axfj
 ```
 ps h
 ```
+more portable:
+```
+ps --no-headers
+```
