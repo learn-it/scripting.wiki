@@ -215,6 +215,11 @@ $ date '+%b %e %H:%M:%S Hello world!'
 Jul  2 13:54:41 Hello world!
 ```
 
+##### Kill all children:
+```
+kill $(jobs -p)
+```
+
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
