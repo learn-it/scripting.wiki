@@ -221,12 +221,14 @@ kill $(jobs -p)
 ```
 
 ##### Reap children at exit:
+```
 at_exit()
 {
     kill $(jobs -p)
 }
 
 trap at_exit EXIT
+```
 
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
