@@ -220,6 +220,14 @@ Jul  2 13:54:41 Hello world!
 kill $(jobs -p)
 ```
 
+##### Reap children at exit:
+at_exit()
+{
+    kill $(jobs -p)
+}
+
+trap at_exit EXIT
+
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
