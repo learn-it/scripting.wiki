@@ -12,3 +12,8 @@ ps -C <command_name>
 ```
 ps axfj
 ```
+
+##### Turn off headers
+```
+ps h
+```
