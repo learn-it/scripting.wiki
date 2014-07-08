@@ -24,7 +24,7 @@ ps --no-headers
 
 ##### Total-up RSS usage
 ```
-$  ps hax -o rss|paste -s -d+|bc
+$  ps hax -o rss|paste -sd+|bc
 5696576
 ```
 ```
