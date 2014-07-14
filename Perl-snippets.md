@@ -4,24 +4,25 @@ sub dump
     my $c = shift;
     $c->{dump} or return $c;
 
+    my @keys;
     my @dump;
     my %save;
     while ($_ = shift) {
-        if (! ref $_ && s/^-//) {
+        my $val = shift;
+        if (s/^-//) {
             $save{$_} = ${$Data::Dumper::{$_}};
-            ${$Data::Dumper::{$_}} = shift;
+            ${$Data::Dumper::{$_}} = $val;
             next;
         }
-        push @dump, $_;
+        push @keys, $_;
+        push @dump, $val;
     }
 
     $c->{dump}--;
     
     cluck "Dump level $c->{dump}";
-
-    for (@dump) {
-        print Dumper($_);
-    }
+    print Data::Dumper->Dump(\@dump, \@keys);
+    
     if (!$c->{dump}) {
         exit 0;
     }
