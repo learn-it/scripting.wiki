@@ -1,11 +1,11 @@
 ##### Get column names to paste into SELECT query
-```
+```sql
 select group_concat(column_name separator ', ')
 from information_schema.columns
 where table_schema='<SCHEMA>' and table_name='<TABLE>';
 ```
 
-```
+```mysql
 drop procedure if exists table_columns;
 delimiter ;;
 create procedure table_columns(_table varbinary(255))
