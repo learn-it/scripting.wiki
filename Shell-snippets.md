@@ -230,6 +230,12 @@ at_exit()
 trap at_exit EXIT
 ```
 
+
+##### Convert word to parameter
+```
+word=\'${word//\'/\'\"\'\"\'}\'
+```
+
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
