@@ -213,6 +213,8 @@ executing: exit
 ```
 $ date '+%b %e %H:%M:%S Hello world!'
 Jul  2 13:54:41 Hello world!
+$ date '+%F %H:%M:%S Bye hell!'
+2015-03-05 13:28:55 Bye hell!
 ```
 
 ##### Kill all children:
