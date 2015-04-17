@@ -60,7 +60,7 @@ a
 ##### Get command-line options with `getopt`:
 ```bash
 optstring_long="foo,bar:,verbose,help"
-optstring_short="fbvh"
+optstring_short="fb:vh"
 
 opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@")
 [ $? != 0 ] && exit 1
