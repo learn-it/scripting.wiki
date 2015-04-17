@@ -93,6 +93,23 @@ EOF
     esac
 done
 ```
+
+##### Required parameters for `getopt`:
+```
+require_param()                                                                                                       
+{                                                                                                                     
+    local missed=""                                                                                                   
+    for param in "$@"                                                                                                 
+    do                                                                                                                
+        eval local val=\$$param                                                                                       
+        [ -z "$val" ] && {                                                                                            
+            missed="$missed --$param"                                                                                 
+        }                                                                                                             
+    done                                                                                                              
+    [ -n "$missed" ] &&                                                                                               
+        die "Required parameter(s) missed:${missed}"                                                                  
+}
+```
 ##### Convert `$optstring_short` into `case` condition (useful for writing wrappers):
 ```basic
 $ sed -r -e 's/(.)/-\1|/g;s/^(.*)\|$/+(\1)/' <<< abcde
