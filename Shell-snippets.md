@@ -62,8 +62,8 @@ a
 optstring_long="foo,bar:,verbose,help"
 optstring_short="fb:vh"
 
-opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@")
-[ $? != 0 ] && exit 1
+opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@") ||
+    exit $?
 eval set -- "$opts"
 
 unset foo
@@ -88,7 +88,7 @@ do
             cat <<EOF
 This is help!
 EOF
-            exit
+            exit;;
         --) shift; break;;
     esac
 done
