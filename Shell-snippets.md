@@ -78,7 +78,7 @@ do
             foo=true
             shift;;
         -b|--bar)
-            bar=true
+            bar=$2
             shift 2;;
         -v|--verbose)
             verbose_on="set -x"
