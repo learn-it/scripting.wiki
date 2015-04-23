@@ -97,7 +97,8 @@ done
 ##### Required parameters for `getopt`:
 ```bash
 require_param()                                                                                                       
-{                                                                                                                     
+{
+    local param                                                                                                                     
     local missed=""                                                                                                   
     for param in "$@"                                                                                                 
     do                                                                                                                
