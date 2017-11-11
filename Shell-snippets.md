@@ -136,12 +136,32 @@ PATH=${tmp#:}
 ```bash
 add_path()
 {
-    eval [[ ":\$$1:" == *\"":${2}:"\"* ]] &&
-        return
-    eval export $1=\$2:\$$1
+    local v=$1
+    shift
+    local back=false
+    if [ "$v" = _back ]; then
+        v=$1
+        shift
+        back=true
+    fi
+    while [ "$1" ]; do
+        if eval [[ ":\$$v:" == *\"":${1}:"\"* ]]; then
+            shift
+            continue
+        fi
+        if $back; then
+            eval export $v=\$$v:\$1
+        else
+            eval export $v=\$1:\$$v
+        fi
+        shift
+    done
 }
-
-add_path PATH my_dir
+```
+Example:
+```bash
+add_path PATH "${opt}/bin" "${bush_dir}" "${bush_dir}/bin"
+add_path _back CDPATH "${src[0]}" "${src[1]}"
 ```
 
 ##### Push back into indexed array:
