@@ -132,6 +132,18 @@ tmp=${tmp%:};
 PATH=${tmp#:}
 ```
 
+##### Add `$dir` to path variable:
+```bash
+add_path()
+{
+    eval [[ ":\$$1:" == *\"":${2}:"\"* ]] &&
+        return
+    eval export $1=\$2:\$$1
+}
+
+add_path PATH my_dir
+```
+
 ##### Push back into indexed array:
 ```
 push_back()
