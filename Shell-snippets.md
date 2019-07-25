@@ -5,7 +5,16 @@ _Code is mostly BASH-style, compatibility with plain Bourne Shell is not guarant
 ```
 [[ $_ != $0 ]] && echo "Script is being sourced" || echo "Script is a subshell"
 ```
-
+##### More extended detection:
+```bash
+if [[ $_ = /bin/bash ]]; then
+    echo "Script is exec-ed"
+elif [[ $_ = $0 ]]; then
+    echo "Script is subshell"
+else
+    echo "Script is sourced"
+fi
+```
 ##### Replace sourced script with subshell:
 ```
 if [[ $_ != $0 ]]
