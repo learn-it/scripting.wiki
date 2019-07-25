@@ -2,14 +2,10 @@
 _Code is mostly BASH-style, compatibility with plain Bourne Shell is not guaranteed!_
 
 ##### Detect if Bash script is sourced:
-```
-[[ $_ != $0 ]] && echo "Script is being sourced" || echo "Script is a subshell"
-```
-##### More extended detection:
 ```bash
-if [[ $_ = /bin/bash ]]; then
+if [ "$_" = /bin/bash ]; then
     echo "Script is exec-ed"
-elif [[ $_ = $0 ]]; then
+elif [ "$0" = "$BASH_SOURCE" ]; then
     echo "Script is subshell"
 else
     echo "Script is sourced"
