@@ -310,6 +310,7 @@ grep -obaUP '\xfc\x4e' /dev/sda1
 67538791:üN
 ...
 ```
+Broken? Not confirmed by `hexdump`. `xxd` is broken (shows all 00 instead of data).
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
