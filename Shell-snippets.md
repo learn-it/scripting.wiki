@@ -75,6 +75,7 @@ unset foo
 unset bar
 unset verbose_on
 unset verbose_off
+unset verbose
 
 while true
 do
@@ -88,6 +89,7 @@ do
         -v|--verbose)
             verbose_on="set -x"
             verbose_off="set +x"
+            verbose=verbose_run
             shift;;
         -h|--help)
             cat <<EOF
@@ -97,6 +99,8 @@ EOF
         --) shift; break;;
     esac
 done
+
+verbose_run() { set -x; "$@"; set +x; }
 ```
 
 ##### Required parameters for `getopt`:
