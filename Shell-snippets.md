@@ -89,7 +89,7 @@ do
             shift 2;;
         -v|--verbose)
             verbose_on="set -x"
-            verbose_off="set +x"
+            verbose_off="{ set +x; } 2>/dev/null"
             verbose=verbose_run
             shift;;
          -n|--dry-run)
@@ -104,7 +104,7 @@ EOF
     esac
 done
 
-verbose_run() { set -x; "$@"; set +x; }
+verbose_run() { set -x; eval "$@"; { set +x; } 2>/dev/null; }
 ```
 
 ##### Required parameters for `getopt`:
