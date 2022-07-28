@@ -64,8 +64,8 @@ a
 ```
 ##### Get command-line options with `getopt`:
 ```bash
-optstring_long="foo,bar:,verbose,help"
-optstring_short="fb:vh"
+optstring_long="foo,bar:,verbose,dry-run,help"
+optstring_short="fb:vnh"
 
 opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@") ||
     exit $?
@@ -76,6 +76,7 @@ unset bar
 unset verbose_on
 unset verbose_off
 unset verbose
+unset dryrun
 
 while true
 do
@@ -91,7 +92,10 @@ do
             verbose_off="set +x"
             verbose=verbose_run
             shift;;
-        -h|--help)
+         -n|--dry-run)
+            dryrun=echo
+            shift;;
+         -h|--help)
             cat <<EOF
 This is help!
 EOF
