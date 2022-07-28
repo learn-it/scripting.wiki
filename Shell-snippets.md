@@ -303,6 +303,13 @@ trap at_exit EXIT
 word=\'${word//\'/\'\"\'\"\'}\'
 ```
 
+##### Find byte sequence in binary file
+```
+grep -obaUP '\xfc\x4e' /dev/sda1
+66649758:üN
+67538791:üN
+...
+```
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
