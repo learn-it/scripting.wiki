@@ -303,7 +303,7 @@ trap at_exit EXIT
 word=\'${word//\'/\'\"\'\"\'}\'
 ```
 
-##### Find byte sequence in binary file
+##### Find byte sequence in binary file (broken?)
 ```
 grep -obaUP '\xfc\x4e' /dev/sda1
 66649758:üN
@@ -311,6 +311,20 @@ grep -obaUP '\xfc\x4e' /dev/sda1
 ...
 ```
 Broken? Not confirmed by `hexdump`. `xxd` is broken (shows all 00 instead of data).
+
+##### Read binary sequence from file (limited)
+```
+LC_ALL=C
+bin2hex()
+{
+    # FIXME: this cannot read zero-byte, it is treated as EOF
+    while read -n 1 byte
+    do
+        printf "%x" "'$byte"
+    done
+    printf "\n"
+}
+```
 ### Hints
 * Using `local` when declaring/assigning vars inside functions will make them _local_
 * `<<<` for expressions works like `<<` for files
