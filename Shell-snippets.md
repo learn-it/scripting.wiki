@@ -124,6 +124,21 @@ require_param()
         die "Required parameter(s) missed:${missed}"                                                                  
 }
 ```
+##### Optional parameters for `getopt`:
+```bash
+optional_arg()
+{
+  eval local next_token=\$$((OPTIND + 1))
+  if [[ -n $next_token && $next_token != -* ]]; then
+    OPTIND=$((OPTIND + 1))
+    OPTARG=$next_token
+    [[ -n "$1" ]] &&
+      eval $1=\$next_token
+  else
+    OPTARG=""
+  fi
+}
+```
 ##### Convert `$optstring_short` into `case` condition (useful for writing wrappers):
 ```basic
 $ sed -r -e 's/(.)/-\1|/g;s/^(.*)\|$/+(\1)/' <<< abcde
