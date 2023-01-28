@@ -64,8 +64,10 @@ a
 ```
 ##### Get command-line options with `getopt`:
 ```bash
-optstring_long="foo,bar:,verbose,dry-run,help"
-optstring_short="fb:vnh"
+#!/bin/bash
+
+optstring_long="foo,bar:,baz::,verbose,dry-run,help"
+optstring_short="fb:z::vnh"
 
 opts=$(getopt -o "${optstring_short}" --long "${optstring_long}" --name "$0" -- "$@") ||
     exit $?
@@ -73,6 +75,7 @@ eval set -- "$opts"
 
 unset foo
 unset bar
+unset baz
 unset verbose_on
 unset verbose_off
 unset verbose
@@ -83,9 +86,15 @@ do
     case "$1" in
         -f|--foo)
             foo=true
+            echo "Foo!"
             shift;;
         -b|--bar)
             bar=$2
+            echo "Bar: ${bar}"
+            shift 2;;
+        -z|--baz)
+            baz=${2:-default!}
+            echo "Baz: ${baz}"
             shift 2;;
         -v|--verbose)
             verbose_on="set -x"
