@@ -63,6 +63,8 @@ $ f() { echo $1; }; x="a b c"; f $x
 a
 ```
 ##### Get command-line options with `getopt`:
+Check [foo.sh](https://github.com/learn-it/scripting/blob/master/foo.sh) for usage ready bash script starter with inline documentation of options and some utility functions.
+
 ```bash
 #!/bin/bash
 
