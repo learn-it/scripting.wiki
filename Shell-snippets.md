@@ -308,6 +308,34 @@ $ date '+timestamped_%Y%m%d_%H%M%S'
 timestamped_20171128_114901
 ```
 
+##### Show progress with dots:
+Redirect output to it, each 100 lines a dot will be printed. Supply it initial message as first argument.
+```
+show_progress()
+{
+    t=$1
+    case "$option_verbose" in
+    y*) cat;;
+    *)
+        i=0
+        step=100
+        while read
+        do
+            if ((i > step))
+            then
+                i=0
+                echo -n ${t}.
+                unset t
+            else
+                ((i++))
+            fi
+        done
+        [ -z "$t" ] && echo done!
+        ;;
+    esac
+}
+```
+
 ##### Kill all children:
 ```
 kill $(jobs -p)
