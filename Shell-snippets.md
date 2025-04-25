@@ -217,6 +217,7 @@ push_back()
 # Usage:
 # your_array=()
 # push_back your_array value1 [value2] ...
+# echo "${your_array[@]}"
 ```
 
 ##### Check if directory is empty
