@@ -215,7 +215,8 @@ push_back()
 }
 
 # Usage:
-# push_back array_name value1 [value2] ...
+# your_array=()
+# push_back your_array value1 [value2] ...
 ```
 
 ##### Check if directory is empty
