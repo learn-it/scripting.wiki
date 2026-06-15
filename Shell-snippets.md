@@ -405,6 +405,11 @@ Or even with catching sub-process output:
 $ what=no && read what <<< "$(echo yes)" && echo $what
 yes
 ```
+Or the same but with better syntax:
+```
+$ what=no && read what < <(echo yes) && echo $what
+yes
+```
 * [ _expr1_ -a _expr2_ ] is faster (~15% CPU) equivalent of [ _expr1_ ] && [ _expr2_ ]
 * Don't forget about trailing `/` in path intersection checks:
 ```
